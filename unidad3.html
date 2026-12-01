@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unidad 3 · Presupuesto maestro · Nataly Leal</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f4;--ink:#1d2b27;--pine:#1f4d3f;--amber:#d98e1f;--mist:#e4ebe6;--line:#c9d4cc;--soft:#fff3d6}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Source Sans 3',system-ui,sans-serif;padding-bottom:64px}
+h1,h2{font-family:'Fraunces',Georgia,serif;color:var(--pine);line-height:1.12}
+h1{font-size:clamp(28px,5vw,48px)}h2{font-size:clamp(22px,3.4vw,34px);margin-bottom:10px}
+p,li{font-size:clamp(15px,1.9vw,19px);line-height:1.45}
+header{padding:18px clamp(14px,4vw,48px) 0}
+header p{margin-top:4px}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:12px clamp(14px,4vw,48px) 0;border-bottom:3px solid var(--pine);position:sticky;top:0;background:var(--bg);z-index:5}
+#tabs button{flex:0 0 auto;font:inherit;font-weight:600;font-size:15px;padding:9px 14px;border:2px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:#fff;color:var(--ink);cursor:pointer}
+#tabs button.on{background:var(--pine);border-color:var(--pine);color:#fff}
+main{padding:20px clamp(14px,4vw,48px)}
+.pane{display:none;max-width:980px}.pane.on{display:block}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0 14px}
+.meta div,.box{background:#fff;border:2px solid var(--line);border-radius:6px;padding:10px 14px}
+.meta b,.box h3{display:block;font-family:'Fraunces',serif;color:var(--pine);font-size:17px;margin-bottom:3px}
+.fm{background:var(--pine);color:#fff;padding:8px 14px;border-radius:6px;display:inline-block;font-size:clamp(16px,2vw,21px);margin-bottom:10px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.ctl button,.go{font:inherit;font-weight:700;border:0;border-radius:6px;padding:9px 16px;cursor:pointer;background:var(--amber);color:var(--ink)}
+.ctl button.g,.go{background:var(--pine);color:#fff}
+.ctl button.o{background:#fff;border:2px solid var(--line)}
+.cnt{margin-left:auto;font-size:15px}
+.leg{font-size:14px;margin:4px 0 6px}.leg span{display:inline-block;padding:1px 8px;border-radius:4px;margin-right:6px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:clamp(14px,1.8vw,18px)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;white-space:nowrap}
+th{background:var(--pine);color:#fff}
+td:first-child,th:first-child{text-align:left;white-space:normal;min-width:190px}
+tr.k td:first-child{font-weight:700}
+td.p{background:var(--mist)}
+td.f{font-weight:700;color:var(--pine)}
+td.u{cursor:pointer;color:var(--amber);font-weight:700;text-align:center;outline:2px dashed var(--amber);outline-offset:-4px}
+td.u:hover{background:var(--soft)}
+td.f,td.p{cursor:pointer}
+td.src{background:var(--soft)!important;outline:2px solid var(--amber);outline-offset:-3px}
+td.sel{background:var(--pine)!important;color:#fff!important}
+.exp{background:#fff;border:2px solid var(--pine);border-radius:6px;padding:12px 16px;margin-top:12px;min-height:96px}
+.exp .t{font-family:'Fraunces',serif;color:var(--pine);font-size:18px}
+.exp .c{font-size:clamp(18px,2.6vw,26px);font-weight:700;margin:4px 0}
+.nts{background:#fff;border:2px solid var(--line);border-radius:6px;padding:10px 16px;margin-top:12px}.nts b{font-family:'Fraunces',serif;color:var(--pine);font-size:18px}.nts ul{padding-left:20px;margin-top:4px}.nts li{margin:4px 0}
+.note{background:var(--soft);border-left:6px solid var(--amber);padding:10px 14px;margin-top:12px}
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.chain button{font:inherit;text-align:left;background:#fff;border:2px solid var(--pine);border-radius:6px;padding:10px;cursor:pointer;font-weight:700}
+.chain small{display:block;font-weight:400}
+.chain button:first-child{background:var(--amber);border-color:var(--amber)}
+table.d td{text-align:left;white-space:normal}
+.sim{background:#fff;border:2px solid var(--line);border-radius:6px;padding:16px}
+input[type=range]{width:100%;accent-color:var(--pine);margin:10px 0}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:8px}
+.out div{background:var(--mist);padding:10px;border-radius:6px}
+.out b{display:block;font-family:'Fraunces',serif;font-size:clamp(18px,2.6vw,26px)}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px clamp(14px,4vw,48px);background:var(--bg);border-top:1px solid var(--line);font-size:14px}
+button:focus-visible{outline:3px solid var(--pine);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><h1>Presupuesto maestro, paso a paso</h1><p>Unidad 3 · Contabilidad para la Gestión · Caso Restaurante Fogón del Sur</p></header>
+<nav id="tabs" aria-label="Pasos del presupuesto"></nav>
+<main>
+<section class="pane on" id="p-ini">
+<h2>¿Qué es el presupuesto maestro?</h2>
+<div class="meta">
+<div><b>Qué es</b>El plan en pesos de todo lo que la empresa espera vender, producir, gastar y cobrar en un período futuro.</div>
+<div><b>Para qué se usa</b>Para decidir con anticipación, coordinar las áreas y después comparar lo real con lo presupuestado.</div>
+<div><b>Por qué importa</b>Muestra si el plan da utilidad y si habrá plata para pagar las cuentas.</div>
+</div>
+<p><b>Se arma en orden, porque cada presupuesto usa el anterior.</b> Toca uno para abrirlo:</p>
+<div class="chain" id="chain"></div>
+<h2 style="margin-top:18px">Datos del caso</h2>
+<div class="tw"><table class="d">
+<tr><td>Precio del menú del día</td><td>$8.000</td></tr>
+<tr><td>Menús vendidos: dic (real), ene, feb, mar, abr</td><td>800 · 1.000 · 1.200 · 1.500 · 1.600</td></tr>
+<tr><td>Inventario final de menús</td><td>10% de las ventas del mes siguiente</td></tr>
+<tr><td>Inventario inicial de enero</td><td>100 menús</td></tr>
+<tr><td>Insumos y mano de obra directa por menú</td><td>$2.000 y $1.500</td></tr>
+<tr><td>CIF</td><td>$1.200.000 fijos al mes (incluye $200.000 de depreciación) + $500 por menú producido</td></tr>
+<tr><td>Adm. y ventas</td><td>$900.000 fijos al mes + 5% de comisión sobre ingresos</td></tr>
+<tr><td>Cobros</td><td>60% el mes de la venta, 40% el mes siguiente</td></tr>
+<tr><td>Pagos y caja</td><td>Todo se paga en el mes. Caja al 1 de enero: $2.000.000</td></tr>
+</table></div>
+</section>
+
+<section class="pane" id="p-bud">
+<h2 id="bt"></h2>
+<div class="meta" id="bm"></div>
+<div class="fm" id="bf"></div>
+<div class="ctl"><button id="b1">Llenar la siguiente celda</button><button class="g" id="b2">Llenar todo</button><button class="o" id="b3">Reiniciar</button><span class="cnt" id="cn"></span></div>
+<div class="leg"><span style="background:var(--mist)">Gris: dato o viene de otro presupuesto</span><span style="outline:2px dashed var(--amber)">?: por calcular</span><span style="background:var(--soft)">Amarillo: las celdas que se usan</span></div>
+<div class="tw"><table id="tb"></table></div>
+<div class="exp" id="ex"></div>
+<div class="nts" id="nts"></div>
+<p class="note" id="bn"></p>
+<div class="ctl"><button class="go" id="nx"></button></div>
+</section>
+
+<section class="pane" id="p-sim">
+<h2>Simulador: la caja de marzo</h2>
+<p>Mueve las ventas de marzo y mira cómo cambian producción, cobros, pagos y saldo. Febrero queda igual.</p>
+<div class="sim">
+<label for="m"><b>Menús vendidos en marzo: <span id="mv"></span></b></label>
+<input id="m" type="range" min="800" max="2500" step="50" value="1500">
+<div class="out"><div>Producción de marzo<b id="o1"></b></div><div>Cobros de marzo<b id="o2"></b></div><div>Pagos de marzo<b id="o3"></b></div><div>Saldo final de caja<b id="o4"></b></div></div>
+<p class="note" id="msg"></p>
+</div>
+<p class="note">Producción = ventas + 160 − 150. Cobros = 60% de las ventas de marzo + $3.840.000 de febrero. Pagos = $3.500 × producción + CIF en efectivo + adm. y ventas.</p>
+</section>
+</main>
+<div class="bar">Nataly Leal · Ingeniera Comercial · Docente de Contabilidad para la Gestión</div>
+
+<script>
+var M=['Enero','Febrero','Marzo'],HD=['','Enero','Febrero','Marzo','Trimestre'];
+var f=function(n){return(n<0?'−$':'$')+Math.abs(n).toLocaleString('es-CL')},u=function(n){return n.toLocaleString('es-CL')};
+var tot=function(a){return a[0]+a[1]+a[2]},s3=function(a,g){return g(a[0])+' + '+g(a[1])+' + '+g(a[2])+' = '+g(tot(a))};
+var lc=function(i){return M[i].toLowerCase()};
+var V=[1000,1200,1500],IFv=[120,150,160],IIv=[100,120,150],PRD=[1020,1230,1510],ING=[8000000,9600000,12000000];
+var INS=[2040000,2460000,3020000],MOD=[1530000,1845000,2265000],CV=[510000,615000,755000],CT=[1710000,1815000,1955000],CE=[1510000,1615000,1755000];
+var COM=[400000,480000,600000],ADM=[1300000,1380000,1500000],PIM=[3570000,4305000,5285000];
+var EI=[2000000,2400000,3000000],EM=[1500000,1800000,2250000],EC=[500000,600000,750000],VAR=[4400000,5280000,6600000],MC=[3600000,4320000,5400000],RES=[1500000,2220000,3300000];
+var INI=[2000000,2980000,4640000],C60=[4800000,5760000,7200000],C40=[2560000,3200000,3840000],TC=[7360000,8960000,11040000],TP=[6380000,7300000,8540000],FN=[980000,1660000,2500000],SF=[2980000,4640000,7140000];
+function R(label,fm,v,ex,o){o=o||{};o.label=label;o.fm=fm;o.v=v;o.ex=ex;return o}
+var SUMT=function(a,g){return['Suma de los 3 meses: '+s3(a,g),'Trimestre = enero + febrero + marzo']};
+var T=[
+{id:'ventas',nt:["Las cantidades y el precio son supuestos del caso. En una empresa real salen del historial de ventas, la temporada y las metas comerciales.", "Ingresos es lo que se espera facturar, no plata en caja todavía: se cobra 60% el mes de la venta y 40% el mes siguiente (paso 7).", "Abril (1.600 menús) no se presupuesta aquí: se necesita solo para calcular el inventario final de marzo."],n:'1 Ventas',t:'Paso 1 · Presupuesto de ventas',what:'Cuántos menús se espera vender y cuánta plata significa.',why:'Es el punto de partida: de aquí sale todo lo demás.',fm:'Ingresos = menús × precio',nx:'Siguiente: 2 Producción',note:'Si las ventas están mal estimadas, todo el presupuesto queda mal.',
+rows:[R('Menús a vender',u,V.concat(tot(V)),function(i){return i<3?['Dato del caso: ventas estimadas de '+lc(i),'Dato']:SUMT(V,u)},{pre:[1,1,1,0]}),
+R('Precio por menú',f,[8000,8000,8000,null],function(){return['$8.000','Dato del caso']},{pre:true}),
+R('Ingresos',f,ING.concat(tot(ING)),function(i){return i<3?[u(V[i])+' menús × $8.000 = '+f(ING[i]),'Menús a vender × precio']:SUMT(ING,f)},{cls:'k',src:[0,1]})]},
+{id:'prod',nt:["Se guarda un inventario de menús preparados para no quedarse sin producto si la demanda sube.", "El 10% es una política de inventario inventada para este caso. Cada empresa define la suya, y en una prueba viene como dato.", "Inventario inicial de un mes = inventario final del mes anterior. Por eso febrero parte con los 120 que quedaron en enero.", "Se resta el inventario inicial porque esos menús ya están preparados y no hay que producirlos de nuevo."],n:'2 Producción',t:'Paso 2 · Presupuesto de producción',what:'Cuántos menús hay que preparar cada mes.',why:'Se prepara lo que se vende, más lo que se quiere dejar guardado, menos lo que ya hay.',fm:'Producir = ventas + inv. final − inv. inicial',nx:'Siguiente: 3 Insumos y mano de obra',note:'Desde aquí, los costos de producción se calculan con lo que se produce, no con lo que se vende.',
+rows:[R('Ventas (menús)',u,V.concat(tot(V)),function(){return['Viene del presupuesto de ventas','Paso 1']},{pre:true}),
+R('+ Inventario final deseado',u,IFv.concat(160),function(i){return i<2?['10% × '+u(V[i+1])+' (ventas de '+lc(i+1)+') = '+u(IFv[i]),'Meta: 10% de las ventas del mes siguiente']:i==2?['10% × 1.600 (ventas de abril) = 160','Meta: 10% de las ventas del mes siguiente']:['160','Es el inventario final de marzo']}),
+R('− Inventario inicial',u,IIv.concat(100),function(i){return i==0?['100 menús','Dato del caso']:i<3?[u(IIv[i])+' menús','Es el inventario final de '+lc(i-1)+': el que sobró del mes anterior']:['100','Es el inventario inicial de enero']},{pre:[1,0,0,0]}),
+R('= Menús a producir',u,PRD.concat(3760),function(i){return i<3?[u(V[i])+' + '+u(IFv[i])+' − '+u(IIv[i])+' = '+u(PRD[i]),'Ventas + inv. final − inv. inicial']:['3.700 + 160 − 100 = 3.760','Ventas + inv. final − inv. inicial del trimestre']},{cls:'k',src:[0,1,2]})]},
+{id:'ins',nt:["Insumos son los ingredientes que se transforman en el menú (materia prima directa). La mano de obra directa son los sueldos de quienes cocinan los menús.", "Los $2.000 y $1.500 por menú son datos del caso, como si salieran de la receta estándar.", "Se calcula con la producción y no con las ventas, porque se compra y se paga lo que se prepara, aunque no se alcance a vender."],n:'3 Insumos y MOD',t:'Paso 3 · Insumos y mano de obra directa',what:'Cuánta plata se necesita en ingredientes y en sueldos de cocina para producir esos menús.',why:'Dice cuánto hay que comprar y pagar cada mes.',fm:'Total = menús a producir × costo por menú',nx:'Siguiente: 4 CIF',note:'Se usa la producción del paso 2, no las ventas.',
+rows:[R('Menús a producir',u,PRD.concat(3760),function(){return['Viene del presupuesto de producción','Paso 2']},{pre:true}),
+R('Insumos por menú',f,[2000,2000,2000,null],function(){return['$2.000','Dato del caso']},{pre:true}),
+R('Total insumos',f,INS.concat(tot(INS)),function(i){return i<3?[u(PRD[i])+' × $2.000 = '+f(INS[i]),'Menús a producir × costo por menú']:SUMT(INS,f)},{src:[0,1]}),
+R('Mano de obra por menú',f,[1500,1500,1500,null],function(){return['$1.500','Dato del caso']},{pre:true}),
+R('Total mano de obra directa',f,MOD.concat(tot(MOD)),function(i){return i<3?[u(PRD[i])+' × $1.500 = '+f(MOD[i]),'Menús a producir × costo por menú']:SUMT(MOD,f)},{src:[0,3]}),
+R('Pago por insumos + mano de obra',f,PIM.concat(tot(PIM)),function(i){return i<3?[f(INS[i])+' + '+f(MOD[i])+' = '+f(PIM[i]),'Total insumos + total mano de obra. Se usa en el flujo de caja']:SUMT(PIM,f)},{cls:'k',src:[2,4]})]},
+{id:'cif',nt:["CIF son los costos de producir que no se pueden asignar directamente a un menú: gas, arriendo de la cocina, depreciación de los equipos.", "El CIF variable cambia con la producción ($500 por menú). El CIF fijo es el mismo todos los meses ($1.200.000).", "La depreciación reparte el desgaste de los equipos. Es un gasto, pero no sale plata del bolsillo, por eso se resta para el flujo de caja."],n:'4 CIF',t:'Paso 4 · Costos indirectos de fabricación (CIF)',what:'Los costos de la cocina que no se asignan a un menú en particular: gas, arriendo, depreciación.',why:'Separar lo variable de lo fijo, y sacar la depreciación, muestra cuánta plata sale de verdad.',fm:'CIF = $500 × producción + CIF fijo · En efectivo = CIF − depreciación',nx:'Siguiente: 5 Adm. y ventas',note:'La depreciación es un gasto, pero no es un pago: por eso se resta para saber el CIF en efectivo.',
+rows:[R('Menús a producir',u,PRD.concat(3760),function(){return['Viene del presupuesto de producción','Paso 2']},{pre:true}),
+R('CIF variable ($500 por menú)',f,CV.concat(tot(CV)),function(i){return i<3?[u(PRD[i])+' × $500 = '+f(CV[i]),'Menús a producir × $500']:SUMT(CV,f)},{src:[0]}),
+R('CIF fijo',f,[1200000,1200000,1200000,3600000],function(i){return i<3?['$1.200.000','Dato del caso']:['$1.200.000 × 3 meses = $3.600.000','Trimestre = 3 meses']},{pre:[1,1,1,0]}),
+R('Total CIF',f,CT.concat(tot(CT)),function(i){return i<3?[f(CV[i])+' + $1.200.000 = '+f(CT[i]),'CIF variable + CIF fijo']:SUMT(CT,f)},{cls:'k',src:[1,2]}),
+R('− Depreciación (no sale plata)',f,[200000,200000,200000,600000],function(i){return i<3?['$200.000','Dato: está dentro del CIF fijo']:['$200.000 × 3 meses = $600.000','Trimestre = 3 meses']},{pre:[1,1,1,0]}),
+R('CIF en efectivo',f,CE.concat(tot(CE)),function(i){return i<3?[f(CT[i])+' − $200.000 = '+f(CE[i]),'Total CIF − depreciación. Se usa en el flujo de caja']:SUMT(CE,f)},{cls:'k',src:[3,4]})]},
+{id:'adm',nt:["Son los gastos fuera de la cocina: administrar el local y vender. No son costos de producción.", "La parte fija es la misma todos los meses. La comisión es variable porque sube y baja con los ingresos."],n:'5 Adm. y ventas',t:'Paso 5 · Gastos de administración y ventas',what:'Lo que cuesta administrar el local y vender: sueldo administrativo y comisiones.',why:'Completa los costos del mes.',fm:'Total = gasto fijo + 5% × ingresos',nx:'Siguiente: 6 Estado de resultados',note:'La comisión depende de las ventas, no de la producción.',
+rows:[R('Ingresos',f,ING.concat(tot(ING)),function(){return['Viene del presupuesto de ventas','Paso 1']},{pre:true}),
+R('Adm. y ventas fijo',f,[900000,900000,900000,2700000],function(i){return i<3?['$900.000','Dato del caso']:['$900.000 × 3 meses = $2.700.000','Trimestre = 3 meses']},{pre:[1,1,1,0]}),
+R('Comisión (5% de ingresos)',f,COM.concat(tot(COM)),function(i){return i<3?['5% × '+f(ING[i])+' = '+f(COM[i]),'5% × ingresos del mes']:SUMT(COM,f)},{src:[0]}),
+R('Total adm. y ventas',f,ADM.concat(tot(ADM)),function(i){return i<3?['$900.000 + '+f(COM[i])+' = '+f(ADM[i]),'Gasto fijo + comisión. Se usa en el flujo de caja']:SUMT(ADM,f)},{cls:'k',src:[1,2]})]},
+{id:'er',nt:["Se presenta por margen de contribución, igual que en la Unidad 2: primero se restan los costos variables y después los fijos.", "Se usan los menús vendidos porque el resultado mide lo que se vendió. Los 60 menús que se producen de más quedan guardados como inventario y todavía no son gasto.", "Resultado operacional es la utilidad antes de impuestos e intereses. El caso no los considera."],n:'6 Estado de resultados',t:'Paso 6 · Estado de resultados presupuestado',what:'El resumen: cuánto se espera ganar. Se arma por margen de contribución, como en la Unidad 2.',why:'Responde: ¿el plan da utilidad?',fm:'Resultado = ingresos − costos variables − costos fijos',nx:'Siguiente: 7 Flujo de caja',note:'Aquí se usan los menús VENDIDOS (1.000, 1.200 y 1.500), no los producidos.',
+rows:[R('Ingresos',f,ING.concat(tot(ING)),function(){return['Viene del presupuesto de ventas','Paso 1']},{pre:true}),
+R('− Insumos',f,EI.concat(tot(EI)),function(i){return i<3?[u(V[i])+' vendidos × $2.000 = '+f(EI[i]),'Menús vendidos × costo de insumos']:SUMT(EI,f)}),
+R('− Mano de obra directa',f,EM.concat(tot(EM)),function(i){return i<3?[u(V[i])+' vendidos × $1.500 = '+f(EM[i]),'Menús vendidos × costo de mano de obra']:SUMT(EM,f)}),
+R('− CIF variable',f,EC.concat(tot(EC)),function(i){return i<3?[u(V[i])+' vendidos × $500 = '+f(EC[i]),'Menús vendidos × $500']:SUMT(EC,f)}),
+R('− Comisión',f,COM.concat(tot(COM)),function(){return['Viene del presupuesto de adm. y ventas','Paso 5']},{pre:true}),
+R('Margen de contribución',f,MC.concat(tot(MC)),function(i){return i<3?[f(ING[i])+' − '+f(VAR[i])+' = '+f(MC[i]),'Ingresos − todos los costos variables ('+f(VAR[i])+')']:SUMT(MC,f)},{cls:'k',src:[0,1,2,3,4]}),
+R('− Costos fijos',f,[2100000,2100000,2100000,6300000],function(i){return i<3?['$1.200.000 + $900.000 = $2.100.000','CIF fijo + adm. y ventas fijo']:SUMT([2100000,2100000,2100000],f)}),
+R('Resultado operacional',f,RES.concat(tot(RES)),function(i){return i<3?[f(MC[i])+' − $2.100.000 = '+f(RES[i]),'Margen de contribución − costos fijos']:SUMT(RES,f)},{cls:'k',src:[5,6]})]},
+{id:'caja',nt:["El 60/40 de cobranza es un supuesto del caso. Enero cobra el 40% de diciembre, que se calcula con las ventas de diciembre (800 menús × $8.000).", "Los pagos se hacen todos en el mes, para simplificar. En la realidad también puede haber proveedores a crédito.", "Utilidad no es lo mismo que caja: la utilidad dice si el plan gana, la caja dice si alcanza la plata.", "Si el saldo final queda negativo, habría que pedir financiamiento o ajustar el plan."],n:'7 Flujo de caja',t:'Paso 7 · Flujo de caja presupuestado',what:'Cuánta plata entra y sale cada mes, y cuánta queda en caja.',why:'Responde: ¿me alcanza la plata?',fm:'Saldo final = saldo inicial + cobros − pagos',nx:'Ir al simulador',note:'La utilidad del trimestre es $7.020.000, pero la caja solo sube $5.140.000: parte de las ventas de marzo se cobra en abril, la depreciación no es un pago y se produjo más de lo que se vendió.',
+rows:[R('Saldo inicial',f,INI.concat(2000000),function(i){return i==0?['$2.000.000','Dato del caso']:i<3?[f(INI[i]),'Es el saldo final de '+lc(i-1)]:['$2.000.000','Es el saldo inicial de enero']},{pre:[1,0,0,0]}),
+R('Cobro del 60% de las ventas del mes',f,C60.concat(tot(C60)),function(i){return i<3?['60% × '+f(ING[i])+' = '+f(C60[i]),'60% de los ingresos del mes (paso 1)']:SUMT(C60,f)}),
+R('Cobro del 40% de las ventas del mes anterior',f,C40.concat(tot(C40)),function(i){return i==0?['40% × $6.400.000 (800 menús de diciembre × $8.000) = $2.560.000','40% de las ventas del mes anterior']:i<3?['40% × '+f(ING[i-1])+' = '+f(C40[i]),'40% de las ventas de '+lc(i-1)]:SUMT(C40,f)}),
+R('Total cobros',f,TC.concat(tot(TC)),function(i){return i<3?[f(C60[i])+' + '+f(C40[i])+' = '+f(TC[i]),'Cobro 60% + cobro 40%']:SUMT(TC,f)},{cls:'k',src:[1,2]}),
+R('Pago de insumos y mano de obra',f,PIM.concat(tot(PIM)),function(){return['Viene del paso 3','Insumos + mano de obra']},{pre:true}),
+R('Pago de CIF en efectivo',f,CE.concat(tot(CE)),function(){return['Viene del paso 4','CIF sin depreciación']},{pre:true}),
+R('Pago de adm. y ventas',f,ADM.concat(tot(ADM)),function(){return['Viene del paso 5','Gasto fijo + comisión']},{pre:true}),
+R('Total pagos',f,TP.concat(tot(TP)),function(i){return i<3?[f(PIM[i])+' + '+f(CE[i])+' + '+f(ADM[i])+' = '+f(TP[i]),'Suma de los tres pagos']:SUMT(TP,f)},{cls:'k',src:[4,5,6]}),
+R('Flujo neto (cobros − pagos)',f,FN.concat(tot(FN)),function(i){return i<3?[f(TC[i])+' − '+f(TP[i])+' = '+f(FN[i]),'Total cobros − total pagos']:SUMT(FN,f)},{src:[3,7]}),
+R('Saldo final de caja',f,SF.concat(7140000),function(i){return i<3?[f(INI[i])+' + '+f(FN[i])+' = '+f(SF[i]),'Saldo inicial + flujo neto']:['$2.000.000 + $5.140.000 = $7.140.000','Saldo inicial de enero + flujo neto del trimestre']},{cls:'k',src:[0,8]})]}
+];
+var st={},cur=null,$=function(x){return document.getElementById(x)};
+T.forEach(function(t){st[t.id]={f:{},sel:null}});
+function cs(t,r,c){var w=t.rows[r];if(w.v[c]==null)return'e';if(w.pre===true||(w.pre&&w.pre[c]))return'p';return st[t.id].f[r+','+c]?'f':'u'}
+function counts(t){var a=0,b=0;t.rows.forEach(function(w,r){for(var c=0;c<4;c++){var s=cs(t,r,c);if(s=='u')a++;if(s=='f')b++}});return[a,b]}
+function draw(){var t=cur,S=st[t.id],h='<tr>'+HD.map(function(x){return'<th>'+x+'</th>'}).join('')+'</tr>';
+var sr=[];if(S.sel){var q=S.sel.split(',');sr=t.rows[+q[0]].src||[];var sc=+q[1]}
+t.rows.forEach(function(w,r){h+='<tr class="'+(w.cls||'')+'"><td>'+w.label+'</td>';
+for(var c=0;c<4;c++){var s=cs(t,r,c),k=r+','+c,cl=s,x='';
+if(s=='e')x='';else if(s=='u')x='?';else x=w.fm(w.v[c]);
+if(S.sel==k)cl+=' sel';else if(S.sel&&c==sc&&sr.indexOf(r)>-1)cl+=' src';
+h+='<td class="'+cl+'" data-k="'+k+'">'+x+'</td>'}h+='</tr>'});
+$('tb').innerHTML=h;var n=counts(t);$('cn').textContent='Celdas calculadas: '+n[1]+' de '+(n[0]+n[1]);
+var e=$('ex');if(!S.sel){e.innerHTML='<div class="t">¿Cómo se llena?</div><p>Toca una celda con <b>?</b> para calcularla, o usa «Llenar la siguiente celda». Al tocar una celda llena verás de dónde sale.</p>'}
+else{var q2=S.sel.split(','),w2=t.rows[+q2[0]],c2=+q2[1],d=w2.ex(c2);
+e.innerHTML='<div class="t">'+HD[c2+1]+' · '+w2.label+'</div><div class="c">'+d[0]+'</div><p><b>Regla:</b> '+d[1]+'.'+(w2.src&&cs(t,+q2[0],c2)=='f'?' Las celdas en amarillo son las que se usaron.':'')+'</p>'}}
+function fill(k){var S=st[cur.id],q=k.split(',');if(cs(cur,+q[0],+q[1])=='u')S.f[k]=1;S.sel=k;draw()}
+function nextU(){for(var r=0;r<cur.rows.length;r++)for(var c=0;c<4;c++)if(cs(cur,r,c)=='u')return r+','+c;return null}
+function open(id){document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('on')});
+document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.id===id)});
+var t=T.filter(function(x){return x.id===id})[0];
+if(!t){$('p-'+id).classList.add('on');window.scrollTo(0,0);return}
+cur=t;$('p-bud').classList.add('on');$('bt').textContent=t.t;
+$('bm').innerHTML='<div><b>Qué es</b>'+t.what+'</div><div><b>Para qué sirve</b>'+t.why+'</div>';
+$('bf').textContent=t.fm;$('nts').innerHTML='<b>Notas explicativas</b><ul>'+t.nt.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul>';$('bn').innerHTML='<b>Ojo:</b> '+t.note;$('nx').textContent=t.nx;
+$('nx').onclick=function(){var i=T.indexOf(t);open(i<T.length-1?T[i+1].id:'sim')};window.scrollTo(0,0);draw()}
+var tabs=[{id:'ini',n:'Inicio'}].concat(T.map(function(t){return{id:t.id,n:t.n}}),[{id:'sim',n:'Simulador'}]);
+$('tabs').innerHTML=tabs.map(function(t){return'<button data-id="'+t.id+'">'+t.n+'</button>'}).join('');
+$('tabs').onclick=function(e){if(e.target.dataset.id)open(e.target.dataset.id)};
+$('chain').innerHTML=T.map(function(t,i){var p=t.n.split(' ');return'<button data-id="'+t.id+'">'+t.n+'<small>'+['¿cuánto vendo?','¿cuánto preparo?','¿cuánto cuestan ingredientes y cocina?','¿cuánto cuesta el resto de la cocina?','¿cuánto cuesta administrar y vender?','¿gano o pierdo?','¿me alcanza la plata?'][i]+'</small></button>'}).join('');
+$('chain').onclick=function(e){var b=e.target.closest('button');if(b)open(b.dataset.id)};
+$('tb').onclick=function(e){var c=e.target.closest('td');if(!c||!c.dataset.k)return;if(c.classList.contains('u'))fill(c.dataset.k);else{st[cur.id].sel=c.dataset.k;draw()}};
+$('b1').onclick=function(){var k=nextU();if(k)fill(k)};
+$('b2').onclick=function(){var S=st[cur.id],k,l;while(k=nextU()){S.f[k]=1;l=k}S.sel=l||S.sel;draw()};
+$('b3').onclick=function(){st[cur.id]={f:{},sel:null};draw()};
+var m=$('m');
+function sim(){var v=+m.value,p=v+10,co=0.6*8000*v+3840000,pa=3500*p+(1000000+500*p)+(900000+0.05*8000*v),sf=4640000+co-pa;
+$('mv').textContent=u(v);$('o1').textContent=u(p)+' menús';$('o2').textContent=f(co);$('o3').textContent=f(pa);
+var o=$('o4');o.textContent=f(sf);o.style.color=sf<0?'#b3402f':'#1f4d3f';
+$('msg').textContent=sf<0?'La caja queda negativa: habría que pedir financiamiento o ajustar el plan.':'La caja alcanza para cubrir los pagos de marzo.'}
+m.oninput=sim;sim();open('ini');
+</script>
+</body>
+</html>
